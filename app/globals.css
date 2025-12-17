@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon: #CCFF00;
+  --color-cream: #F5F5F0;
+  --color-charcoal: #080808;
+  --color-gray-dark: #121212;
+  --color-gray-light: #E5E5E5;
+
+  --font-sans: var(--font-inter);
+
+  --animate-noise: noise 0.5s steps(1) infinite;
+
+  @keyframes noise {
+
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+
+    10% {
+      transform: translate(-5%, -5%);
+    }
+
+    20% {
+      transform: translate(-10%, 5%);
+    }
+
+    30% {
+      transform: translate(5%, -10%);
+    }
+
+    40% {
+      transform: translate(-5%, 15%);
+    }
+
+    50% {
+      transform: translate(-10%, 5%);
+    }
+
+    60% {
+      transform: translate(15%, 0);
+    }
+
+    70% {
+      transform: translate(0, 10%);
+    }
+
+    80% {
+      transform: translate(-15%, 0);
+    }
+
+    90% {
+      transform: translate(10%, 5%);
+    }
+  }
+}
+
+:root {
+  --background: var(--color-charcoal);
+  --foreground: var(--color-cream);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Custom Utilities */
+.text-balance {
+  text-wrap: balance;
+}
+
+.bg-noise {
+  position: relative;
+}
+
+.bg-noise::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  right: -50%;
+  bottom: -50%;
+  width: 200%;
+  height: 200%;
+  background: transparent url('http://assets.iceable.com/img/noise-transparent.png') repeat 0 0;
+  background-repeat: repeat;
+  animation: noise .2s infinite;
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 0;
+}
+
+::selection {
+  background-color: var(--color-neon);
+  color: black;
+}
+
+/* Smooth Scrolling wrapper if needed, but sticking to native for now */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Squircle Mask for iPhone Display */
+.mask-image-squircle {
+  -webkit-mask-image: radial-gradient(circle at top left, transparent 0, transparent 40px, black 41px),
+    radial-gradient(circle at top right, transparent 0, transparent 40px, black 41px),
+    radial-gradient(circle at bottom left, transparent 0, transparent 40px, black 41px),
+    radial-gradient(circle at bottom right, transparent 0, transparent 40px, black 41px),
+    linear-gradient(black, black);
+  -webkit-mask-size: 51% 51%, 51% 51%, 51% 51%, 51% 51%, 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: top left, top right, bottom left, bottom right, center;
+  -webkit-mask-composite: source-in;
+  /* Fallback */
+  mask-composite: intersect;
+}
+
+/* Simpler fallback since mask-composite is tricky, let's use border-radius overflow, but user wanted perfect corner. 
+   Actually standard overflow-hidden with adjusted border-radius is usually cleaner than complex CSS masks for this.
+   I'll stick to standard overflow-hidden in the component but leave this here just in case I need stronger masking.
+   Re-writing component to use standard overflow-hidden on the inner container is safer. 
+   I will add a utility for "smooth corners" if possible, or just standard rounded.
+*/
+.rounded-smooth {
+  border-radius: 40px;
+  /* This is a placeholder since pure CSS squircles are hard without paint api */
+}
